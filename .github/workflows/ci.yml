@@ -29,7 +29,7 @@ jobs:
   mcp-server-browser:
     name: MCP server (headless-Chrome simulation tests)
     runs-on: macos-latest
-    continue-on-error: true   # not yet validated on GitHub runners; real-input tests are never run in CI
+    # real-input tests are never run in CI (they need a person at the keyboard and macOS permissions)
     defaults:
       run:
         working-directory: mcp-server
