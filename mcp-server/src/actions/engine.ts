@@ -298,7 +298,10 @@ export class Engine {
     const maxSteps = Math.min(args.maxSteps ?? 8, 50), maxItems = Math.min(args.maxItems ?? 300, 2000);
     return this.run('inspect_scroll', { interactive: true, limits: { deadlineMs: Math.min(args.maxMs ?? 60_000, 300_000), maxActions: maxSteps * 6, maxIterations: maxSteps * 20 } }, async (b, id, warnings) => {
       const t = await this.tabUrl(args.tab); this.checkDomain(t.url); await this.requireFocus(t.id); const seen = new Map<string, { text: string; tag: string }>(); const states: string[] = []; const heights: number[] = []; let stop = 'max_steps', steps = 0;
+      const maxMs = Math.min(args.maxMs ?? 60_000, 300_000), started = Date.now();
+      try { // budget limits end the inspection gracefully: whatever was collected is returned as a PARTIAL result (never thrown away)
       for (; steps < maxSteps; steps++) {
+        if (Date.now() - started > maxMs * 0.8) { stop = 'time_limit'; break; } // soft stop before a step that could not finish inside the deadline
         b.tick(); this.enter('OBSERVING') ; const snap: any = await this.obs.snapshot(t.id, { includeText: true, maxText: 20000, maxElements: 400 }); const sc: any = await this.obs.scroller(t.id, args.containerRef); heights.push(sc.scrollHeight);
         for (const line of String(snap.text ?? '').split('\n')) { const l = line.trim(); if (l.length > 1 && !seen.has(l) && seen.size < maxItems) seen.set(l, { text: l.slice(0, 120), tag: 'text' }); }
         for (const e of snap.elements) { const k = `${e.tag}|${e.id ?? ''}|${(e.text || e.label || '').slice(0, 60)}`; if (!seen.has(k) && (e.text || e.label) && seen.size < maxItems) seen.set(k, { text: (e.text || e.label).slice(0, 80), tag: e.tag }); }
@@ -307,6 +310,7 @@ export class Engine {
         this.enter('EXECUTING'); const r = await this.scrollRaw(b, t.id, args.containerRef, sc.clientHeight * (args.stepFraction ?? 0.8), 'y', warnings);
         if (Math.abs(r.achieved) < 1) { stop = 'no_progress'; break; } this.enter('VERIFYING');
       }
+      } catch (e) { if (e instanceof AutomationError && (e.code === 'DEADLINE_EXCEEDED' || e.code === 'MAX_ACTIONS_EXCEEDED')) { stop = e.code === 'DEADLINE_EXCEEDED' ? 'time_limit' : 'action_limit'; warnings.push(`${e.message}; returning the partial result collected so far`); } else throw e; }
       const growing = heights.length > 1 && heights[heights.length - 1] > heights[0]; const partial = !['end_of_content'].includes(stop);
       return { data: { stopReason: stop, steps, distinctItems: seen.size, items: [...seen.values()].slice(0, maxItems), documentHeights: heights, heightGrewDuringInspection: growing }, verification: { verified: true, checks: { stopReason: stop } }, partial };
     });

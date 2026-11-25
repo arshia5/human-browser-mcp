@@ -63,8 +63,13 @@ test('inspect_scroll: infinite feed is bounded (steps/items), partial result ret
   await goto('/scroll.html?endless=1'); const r: any = await eng.inspectScroll({ maxSteps: 9, maxItems: 1000 }); assert.equal(r.status, 'partial'); assert.ok(['max_steps', 'content_limit'].includes(r.data.stopReason), r.data.stopReason); assert.ok(r.data.steps <= 9); assert.equal(r.data.heightGrewDuringInspection, true);
 });
 test('inspect_scroll: virtualized list container yields distinct rows beyond initial DOM', async () => {
-  await goto('/scroll.html'); const c = (await obs.snapshot() as any).scrollContainers.find((s: any) => s.id === 'virt'); const r: any = await eng.inspectScroll({ containerRef: c.ref, maxSteps: 6 }); assert.ok(r.data.documentHeights.every((h: number) => h === 30000)); assert.ok(r.data.steps >= 2, JSON.stringify(r.data).slice(0, 300));
+  await goto('/scroll.html'); const c = (await obs.snapshot() as any).scrollContainers.find((s: any) => s.id === 'virt'); const r: any = await eng.inspectScroll({ containerRef: c.ref, maxSteps: 6, maxMs: 240000 }); assert.ok(r.data.documentHeights.every((h: number) => h === 30000)); assert.ok(r.data.steps >= 2, JSON.stringify(r.data).slice(0, 300));
   const top = await W.page().locator('#virt').evaluate((e: any) => e.scrollTop); assert.ok(top > 200, 'virt scrolled ' + top);
+});
+test('inspect_scroll: hitting the time limit mid-inspection returns a PARTIAL result with the rows collected so far (never a bare failure)', async () => {
+  await goto('/scroll.html'); const c = (await obs.snapshot() as any).scrollContainers.find((s: any) => s.id === 'virt'); eng.cfg.timeScale = 1; ctl.timeScale = 1;
+  try { const r: any = await eng.inspectScroll({ containerRef: c.ref, maxSteps: 30, maxMs: 3500 }); assert.equal(r.status, 'partial', JSON.stringify(r).slice(0, 400)); assert.ok(r.data, 'partial data present'); assert.match(r.data.stopReason, /time_limit|action_limit/); assert.ok(r.data.distinctItems > 0 && r.data.items.length > 0, 'rows collected before the limit are returned'); }
+  finally { eng.cfg.timeScale = 30; ctl.timeScale = 30; }
 });
 test('iframe element click lands in the frame (offset-aware)', async () => {
   await goto('/frames.html'); const s: any = await obs.snapshot(); const b = s.elements.find((e: any) => e.id === 'in-btn'); assert.ok(b && b.frame === '0', 'inner button visible via frame traversal'); const r: any = await eng.click({ ref: b.ref }); assert.equal(r.status, 'ok', JSON.stringify(r)); assert.equal(await W.page().frameLocator('#fr').locator('#in-out').innerText(), 'inner clicked');

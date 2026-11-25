@@ -102,7 +102,7 @@ cd ../mcp-server && npm run export:models        # bundle → ONNX + parity repo
 
 * Intended for **authorized** browser automation, accessibility testing and HCI research. It does not solve CAPTCHAs, bypass logins or access controls, or evade bot detection, and it is not a tool for getting around a website's security.
 * Real input needs `--authorize-input`; an optional domain allowlist limits where it may act; targets that look destructive need explicit confirmation; page text is treated as untrusted data.
-* Tested on one Apple Silicon Mac with Chrome: 168 automated tests (Node 26), 26 real-input tests, and a 26-step run over public websites driven through MCP (Node 24) — see [`mcp-server/TEST_REPORT.md`](mcp-server/TEST_REPORT.md). Not tested: Intel Macs, multiple monitors, browsers other than Chrome, Windows/Linux (the input layer is behind an interface for future ports).
+* Tested on one Apple Silicon Mac with Chrome: 169 automated tests (Node 26), 26 real-input tests, and a 26-step run over public websites driven through MCP (Node 24) — see [`mcp-server/TEST_REPORT.md`](mcp-server/TEST_REPORT.md). Not tested: Intel Macs, multiple monitors, browsers other than Chrome, Windows/Linux (the input layer is behind an interface for future ports).
 
 ## Licenses
 
