@@ -1,0 +1,74 @@
+HELPER_SHA256 42b2996438d490a423b0df1aae3ed86bb0a7e99925bc6f4c3bc1da54336dcff1
+✔ real: permissions and displays (3383.41525ms)
+CALIBRATION {"sx":1,"sy":0.9991209166704633,"ox":80,"oy":147.87539979042327,"residual":0.20147307043114893,"dpr":2,"screenX":80,"screenY":60,"warnings":[]}
+✔ real: calibration against the actual window (Retina-aware) (698.667709ms)
+✔ real: click increments counter, verified (1368.968625ms)
+✔ real: SPA navigation click (1257.892833ms)
+✔ real: navigate via native address bar to the form page (1882.68125ms)
+TYPING_MS 7990
+MSG "multi\nline ünïcode ✓"
+✔ real: type into text field (model timing) and verify value; password by length (18445.894875ms)
+✔ real: replace + select-all shortcut path (3327.479459ms)
+SCROLL {"requested":800,"achieved":800,"remaining":0,"scrollBefore":0,"scrollAfter":800} []
+✔ real: scrolling measures achieved displacement (gain calibration) (4006.785583ms)
+CANCEL_LATENCY_MS_after_injection 285
+✔ real: manual mouse movement (cursor divergence) cancels an in-flight action immediately (4304.225833ms)
+✔ real: untagged physical mouse event is caught by the event tap (1354.873375ms)
+KEY_CANCEL cancelled CANCELLED { reason: 'user_input', typedCharacters: 8 }
+✔ real: untagged physical keypress cancels typing (4553.718666ms)
+✔ real: after cancellation nothing is left pressed; explicit resume restores control (2319.887791ms)
+✔ real: IDLE human input (mouse move/warp/keypress) is ignored: no cancel, no latch, no releaseAll side effects (3796.053875ms)
+SHIFT_PRECONDITION {"keys":{"ctrlKey":false,"optKey":false,"cmdKey":false,"shiftKey":true},"flags":{"command":false,"option":false,"shift":true,"control":false}}
+SHIFT_AFTER_CANCEL {"keys":{"ctrlKey":false,"shiftKey":true,"cmdKey":false,"optKey":false},"helperPressedKeys":0,"helperPressedButtons":0}
+✔ real: cancelling mid-action does NOT release a modifier the human is holding (Shift stays down), and releases only automation-pressed inputs (4425.92975ms)
+✔ real: a button the AUTOMATION pressed is released on cancel (page sees mouseup after cancelAll) (2786.930125ms)
+HSCROLL_RIGHT {"requested":300,"achieved":300,"remaining":0,"scrollBefore":0,"scrollAfter":300} undefined
+✔ real: horizontal scroll (dx sign) in an overflow-x container (4076.688167ms)
+HOTKEY_EVENTS ["emergency_stop"]
+✔ real: emergency hotkey Ctrl+Opt+Cmd+. emits emergency_stop (injected chord) (1976.479792ms)
+ZOOM_DPR 2 -> 2.5
+ZOOM_CLICK ok ["Recalibrating: devicePixelRatio changed (zoom or display change)","Browser zoom ≈ 125% detected; calibrated scale 1.250 css→screen"] undefined undefined
+ZOOM_CAL {"sx":1.25,"sy":1.2511085215300906,"residual":0.46437842515140915}
+✔ real: browser zoom 125% (Cmd+= twice): recalibrates and still clicks accurately; then resets (5606.881375ms)
+REAL_TARGET_CLICK ok {"target":{"topRect":{"x":0,"y":325.375,"w":100.4765625,"h":21.5}},"matched":{"ref":"/0.1.13#YnV0dG9ufGJvdHRvbS1idG58fEJvdHRvbSBCdXR0b24","tag":"button","role":"button","name":"Bottom Button","inViewport":false},"scrolledPx":2890,"screenPoint":{"x":141.21896631442286,"y":483.61814501397447},"outcome":"dom_changed"} undefined
+✔ real: click by target text far below the fold (server scrolls with the real wheel, then clicks) (5873.972125ms)
+REAL_NESTED_CLICK ok undefined undefined
+✔ real: click a button inside a nested scroll container (container scrolled by real wheel) (5604.343167ms)
+REAL_TARGET_TYPE ok undefined undefined
+✔ real: type by label into a far field (scrolled in, focused, typed natively) (8717.568583ms)
+✔ real: ambiguous target is refused and moves nothing (2241.846042ms)
+REAL_SELECT failed undefined VERIFY_FAILED Dropdown ended on "Red" instead of "Yellow"; list closed
+✖ real: native <select> popup: real click + arrow keys + Return picks the option (skipping a disabled one) (3805.307041ms)
+✔ real: custom dropdown (click trigger, click option) (4300.6125ms)
+REAL_HOVER ok undefined
+✔ real: hover opens a hover menu (no click), then click its link (4367.836958ms)
+REAL_LINK_NAV ok link undefined undefined
+✔ real: navigate by clicking a link (address bar is not used) (1288.503917ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 25
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106948.057708
+
+✖ failing tests:
+
+test at test/e2e_real.test.ts:1:14893
+✖ real: native <select> popup: real click + arrow keys + Return picks the option (skipping a disabled one) (3805.307041ms)
+  AssertionError [ERR_ASSERTION]: {"status":"failed","actionId":"act_358d8a80-dc4","durationMs":1552,"state":"FAILED","warnings":[],"error":{"code":"VERIFY_FAILED","message":"Dropdown ended on \"Red\" instead of \"Yellow\"; list closed","details":{"requested":"Yellow"}}}
+  
+  'failed' !== 'ok'
+  
+      at TestContext.<anonymous> (<repo>/mcp-server/test/e2e_real.test.ts:126:209)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'ok',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

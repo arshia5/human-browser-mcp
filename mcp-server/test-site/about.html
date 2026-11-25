@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>GHI Test Hub</title><link rel="stylesheet" href="/style.css"></head><body>
+<nav><a id="to-form" href="/form.html">Form</a><a id="to-scroll" href="/scroll.html">Scroll</a><a id="to-frames" href="/frames.html">Frames</a><a id="to-dynamic" href="/dynamic.html">Dynamic</a><a id="newtab" href="/newtab.html" target="_blank">Open in new tab</a><a id="same-url" href="#">Same URL link</a></nav>
+<h1>Hub</h1><p id="status">idle</p>
+<button id="spa-btn">SPA navigate</button><div id="spa-view" class="box">Home view</div>
+<button id="counter">Clicked 0</button><button id="disabled" disabled>Disabled</button><button id="hidden" style="display:none">Hidden</button>
+<button id="noop">Does nothing</button><button id="reload-btn">Reload page</button><button id="hash-btn">Go to #section</button>
+<div id="log"></div>
+<script>
+let n=0; const log=m=>{const d=document.getElementById('log');d.textContent+=m+'\n';d.scrollTop=1e9};
+document.getElementById('counter').onclick=e=>{n++;e.target.textContent='Clicked '+n;log('click counter')};
+document.getElementById('spa-btn').onclick=()=>{history.pushState({v:'about'},'','/about');document.getElementById('spa-view').textContent='About view';document.title='GHI About'};
+document.getElementById('reload-btn').onclick=()=>location.reload();
+document.getElementById('hash-btn').onclick=()=>{location.hash='section'};
+document.getElementById('same-url').onclick=e=>{e.preventDefault();document.getElementById('status').textContent='same-url handled'};
+window.addEventListener('mousemove',e=>{window.__lastMove=[e.clientX,e.clientY]});
+</script></body></html>

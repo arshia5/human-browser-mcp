@@ -1,0 +1,8 @@
+{
+  "units": "pixels",
+  "sample_rate_hz": 120,
+  "bounds_constrained": false,
+  "zero_movement": false,
+  "extrapolated_distance": false,
+  "duration_s": 0.6160194292652835
+}

@@ -1,0 +1,117 @@
+tools: 26
+  permission_diagnostics {} -> ok (16 ms)
+permissions: {"provider":"macos-coregraphics","simulated":false,"permissions":{"eventTap":true,"postEvent":true,"inputMonitoring":true,"pid":58064,"note":"Permissions are attributed to the responsible process (usu
+
+== example.com
+  browser_launch {"url":"https://example.com/"} -> ok (1229 ms)
+PASS [example.com] launch 
+  click {"target":{"text":"More information"}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"text":"More information"}; use page_snapshot to see what is o (2031 ms)
+ISSUE [example.com] click link by text No visible element matches {"text":"More information"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+  tabs_list {} -> ok (9 ms)
+ISSUE [example.com] landed on iana.org https://example.com/
+
+== quotes
+  browser_launch {"url":"https://quotes.toscrape.com/"} -> ok (1370 ms)
+  page_snapshot {"maxElements":1,"includeText":true,"maxText":500} -> ok (14 ms)
+PASS [quotes] read page text Quotes to Scrape  Login  “The world as we have created it is
+  click {"target":{"role":"link","text":"Next"}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"text":"Next","role":"link"}; use page_snapshot to see what is (2014 ms)
+ISSUE [quotes] click Next (below the fold, auto-scroll) No visible element matches {"text":"Next","role":"link"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+  scroll_to {"target":{"text":"GoodReads.com"}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"text":"GoodReads.com"}; use page_snapshot to see what is on t (2024 ms)
+ISSUE [quotes] scroll_to footer link 
+  click {"target":{"text":"(about)","nth":0}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"text":"(about)"}; use page_snapshot to see what is on the pag (2025 ms)
+ISSUE [quotes] click first (about) No visible element matches {"text":"(about)"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+  navigate {"url":"https://quotes.toscrape.com/"} -> failed ELEMENT_NOT_FOUND: No link on the current page leads to https://quotes.toscrape.com/. Navigation is done by c (22 ms)
+ISSUE [quotes] navigate home by clicking a link No link on the current page leads to https://quotes.toscrape.com/. Navigation is done by clicking links like a person (address-bar typing is disabled); click a suitable link or menu item first, or start the server with --allow-address-bar.
+  find_elements {"target":{"selector":".quote .text"}} -> ok (14 ms)
+PASS [quotes] find_elements quotes total=10
+
+== books
+  browser_launch {"url":"https://books.toscrape.com/"} -> ok (1209 ms)
+  click {"target":{"role":"link","text":"Travel"}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"text":"Travel","role":"link"}; use page_snapshot to see what  (2035 ms)
+ISSUE [books] click category Travel No visible element matches {"text":"Travel","role":"link"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+  click {"target":{"selector":"h3 a","nth":0}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"selector":"h3 a"}; use page_snapshot to see what is on the pa (2029 ms)
+ISSUE [books] open first book No visible element matches {"selector":"h3 a"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+  scroll_to {"target":{"text":"Product Information"}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"text":"Product Information"}; use page_snapshot to see what i (2029 ms)
+ISSUE [books] scroll_to Product Information 
+  navigate {"url":"https://books.toscrape.com/index.html"} -> failed ELEMENT_NOT_FOUND: No link on the current page leads to https://books.toscrape.com/index.html. Navigation is  (11 ms)
+ISSUE [books] navigate home via Home link No link on the current page leads to https://books.toscrape.com/index.html. Navigation is done by clicking links like a person (address-bar typing is disabled); click a suitable link or menu item first, or start the server with --allow-address-bar.
+
+== internet
+  browser_launch {"url":"https://the-internet.herokuapp.com/"} -> ok (2073 ms)
+  click {"target":{"role":"link","name":"Dropdown","exact":true}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"role":"link","name":"Dropdown","exact":true}; use page_snapsh (2034 ms)
+ISSUE [internet] open Dropdown page No visible element matches {"role":"link","name":"Dropdown","exact":true}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+  select_option {"target":{"selector":"#dropdown"},"option":"Option 2"} -> failed ELEMENT_NOT_FOUND: No visible element matches {"selector":"#dropdown"}; use page_snapshot to see what is on t (2034 ms)
+  find_elements {"target":{"selector":"#dropdown"}} -> ok (7 ms)
+ISSUE [internet] native <select> -> Option 2 No visible element matches {"selector":"#dropdown"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+  press_key {"key":"[","modifiers":["cmd"]} -> ok (906 ms)
+  click {"target":{"role":"link","name":"Hovers","exact":true}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"role":"link","name":"Hovers","exact":true}; use page_snapshot (2017 ms)
+  hover {"target":{"selector":".figure","nth":1}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"selector":".figure"}; use page_snapshot to see what is on the (2041 ms)
+  find_elements {"target":{"text":"View profile"}} -> ok (4 ms)
+ISSUE [internet] hover reveals caption No visible element matches {"selector":".figure"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+  press_key {"key":"[","modifiers":["cmd"]} -> ok (877 ms)
+  click {"target":{"role":"link","name":"Checkboxes","exact":true}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"role":"link","name":"Checkboxes","exact":true}; use page_snap (2016 ms)
+  click {"target":{"selector":"input[type=checkbox]","nth":0}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"selector":"input[type=checkbox]"}; use page_snapshot to see w (2020 ms)
+ISSUE [internet] tick checkbox No visible element matches {"selector":"input[type=checkbox]"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+  press_key {"key":"[","modifiers":["cmd"]} -> ok (909 ms)
+  click {"target":{"role":"link","name":"Key Presses","exact":true}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"role":"link","name":"Key Presses","exact":true}; use page_sna (2013 ms)
+  click {"target":{"selector":"#target"}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"selector":"#target"}; use page_snapshot to see what is on the (2015 ms)
+  press_key {"key":"a"} -> ok (902 ms)
+  page_snapshot {"maxElements":1,"includeText":true,"maxText":300} -> ok (4 ms)
+ISSUE [internet] key press echoed by the page ging DOM Chat Checkboxes Context Menu Co
+  press_key {"key":"[","modifiers":["cmd"]} -> ok (893 ms)
+  click {"target":{"role":"link","name":"Infinite Scroll","exact":true}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"role":"link","name":"Infinite Scroll","exact":true}; use page (2020 ms)
+  document_geometry {} -> ok (5 ms)
+  scroll {"direction":"down","amount":2500} -> failed CALIBRATION_FAILED: The page did not receive the calibration mouse events (window not frontmost, covered, or i (190 ms)
+  scroll {"direction":"down","amount":2500} -> failed CALIBRATION_FAILED: The page did not receive the calibration mouse events (window not frontmost, covered, or i (198 ms)
+  document_geometry {} -> ok (10 ms)
+ISSUE [internet] infinite scroll loads more height 2022 -> 2022
+
+== wikipedia
+  browser_launch {"url":"https://en.wikipedia.org/wiki/Main_Page"} -> ok (1085 ms)
+  type_text {"target":{"selector":"input[name=search]"},"text":"Alan Turing"} -> failed ELEMENT_NOT_FOUND: No visible element matches {"selector":"input[name=search]"}; use page_snapshot to see wha (2012 ms)
+ISSUE [wikipedia] type in search box No visible element matches {"selector":"input[name=search]"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+  press_key {"key":"return"} -> ok (897 ms)
+  tabs_list {} -> ok (17 ms)
+ISSUE [wikipedia] search submitted https://example.com/
+  scroll_to {"target":{"role":"heading","text":"References"}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"text":"References","role":"heading"}; use page_snapshot to se (2019 ms)
+ISSUE [wikipedia] scroll_to References heading No visible element matches {"text":"References","role":"heading"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+
+== hackernews
+  browser_launch {"url":"https://news.ycombinator.com/"} -> ok (5903 ms)
+  click {"target":{"role":"link","text":"more","exact":true}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"text":"more","role":"link","exact":true}; use page_snapshot t (2021 ms)
+ISSUE [hackernews] click "more" at page bottom No visible element matches {"text":"more","role":"link","exact":true}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+  click {"target":{"text":"comments","nth":0}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"text":"comments"}; use page_snapshot to see what is on the pa (2012 ms)
+ISSUE [hackernews] open a comments page No visible element matches {"text":"comments"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+
+== python
+  browser_launch {"url":"https://www.python.org/"} -> ok (1463 ms)
+  hover {"target":{"role":"link","text":"Downloads","exact":true,"nth":0}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"text":"Downloads","role":"link","exact":true}; use page_snaps (2024 ms)
+  find_elements {"target":{"text":"Windows","exact":true}} -> ok (4 ms)
+ISSUE [python] hover menu shows submenu No visible element matches {"text":"Downloads","role":"link","exact":true}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+  click {"target":{"role":"link","text":"Windows","exact":true}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"text":"Windows","role":"link","exact":true}; use page_snapsho (2009 ms)
+ISSUE [python] click submenu item No visible element matches {"text":"Windows","role":"link","exact":true}; use page_snapshot to see what is on the page (content may need scrolling/loading first)
+
+SUMMARY 3/26 steps ok
+ ISSUE {"site":"example.com","step":"click link by text","ok":false,"detail":"No visible element matches {\"text\":\"More information\"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}
+ ISSUE {"site":"example.com","step":"landed on iana.org","ok":false,"detail":"https://example.com/"}
+ ISSUE {"site":"quotes","step":"click Next (below the fold, auto-scroll)","ok":false,"detail":"No visible element matches {\"text\":\"Next\",\"role\":\"link\"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}
+ ISSUE {"site":"quotes","step":"scroll_to footer link","ok":false,"detail":""}
+ ISSUE {"site":"quotes","step":"click first (about)","ok":false,"detail":"No visible element matches {\"text\":\"(about)\"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}
+ ISSUE {"site":"quotes","step":"navigate home by clicking a link","ok":false,"detail":"No link on the current page leads to https://quotes.toscrape.com/. Navigation is done by clicking links like a person (address-bar typing is disabled); click a suitable link or menu item first, or start the server with --allow-address-bar."}
+ ISSUE {"site":"books","step":"click category Travel","ok":false,"detail":"No visible element matches {\"text\":\"Travel\",\"role\":\"link\"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}
+ ISSUE {"site":"books","step":"open first book","ok":false,"detail":"No visible element matches {\"selector\":\"h3 a\"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}
+ ISSUE {"site":"books","step":"scroll_to Product Information","ok":false,"detail":""}
+ ISSUE {"site":"books","step":"navigate home via Home link","ok":false,"detail":"No link on the current page leads to https://books.toscrape.com/index.html. Navigation is done by clicking links like a person (address-bar typing is disabled); click a suitable link or menu item first, or start the server with --allow-address-bar."}
+ ISSUE {"site":"internet","step":"open Dropdown page","ok":false,"detail":"No visible element matches {\"role\":\"link\",\"name\":\"Dropdown\",\"exact\":true}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}
+ ISSUE {"site":"internet","step":"native <select> -> Option 2","ok":false,"detail":"No visible element matches {\"selector\":\"#dropdown\"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}
+ ISSUE {"site":"internet","step":"hover reveals caption","ok":false,"detail":"No visible element matches {\"selector\":\".figure\"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}
+ ISSUE {"site":"internet","step":"tick checkbox","ok":false,"detail":"No visible element matches {\"selector\":\"input[type=checkbox]\"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}
+ ISSUE {"site":"internet","step":"key press echoed by the page","ok":false,"detail":"ging DOM Chat Checkboxes Context Menu Co"}
+ ISSUE {"site":"internet","step":"infinite scroll loads more","ok":false,"detail":"height 2022 -> 2022"}
+ ISSUE {"site":"wikipedia","step":"type in search box","ok":false,"detail":"No visible element matches {\"selector\":\"input[name=search]\"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}
+ ISSUE {"site":"wikipedia","step":"search submitted","ok":false,"detail":"https://example.com/"}
+ ISSUE {"site":"wikipedia","step":"scroll_to References heading","ok":false,"detail":"No visible element matches {\"text\":\"References\",\"role\":\"heading\"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}
+ ISSUE {"site":"hackernews","step":"click \"more\" at page bottom","ok":false,"detail":"No visible element matches {\"text\":\"more\",\"role\":\"link\",\"exact\":true}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}
+ ISSUE {"site":"hackernews","step":"open a comments page","ok":false,"detail":"No visible element matches {\"text\":\"comments\"}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}
+ ISSUE {"site":"python","step":"hover menu shows submenu","ok":false,"detail":"No visible element matches {\"text\":\"Downloads\",\"role\":\"link\",\"exact\":true}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}
+ ISSUE {"site":"python","step":"click submenu item","ok":false,"detail":"No visible element matches {\"text\":\"Windows\",\"role\":\"link\",\"exact\":true}; use page_snapshot to see what is on the page (content may need scrolling/loading first)"}

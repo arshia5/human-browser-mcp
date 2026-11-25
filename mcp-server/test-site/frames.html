@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><title>GHI Frames</title><link rel="stylesheet" href="/style.css"></head><body><h1>Frames and shadow DOM</h1>
+<div style="margin-left:37px;padding-top:11px"><iframe id="fr" src="/inner.html" style="border:3px solid #c00;width:360px;height:160px;margin-left:9px"></iframe></div>
+<div id="host"></div><script>
+const root=document.getElementById('host').attachShadow({mode:'open'});root.innerHTML='<button id="sh-btn">Shadow button</button><input id="sh-in" placeholder="shadow input"><span id="sh-out"></span>';
+root.getElementById('sh-btn').onclick=()=>{root.getElementById('sh-out').textContent='shadow clicked'};</script></body></html>

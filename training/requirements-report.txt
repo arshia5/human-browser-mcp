@@ -1,0 +1,3 @@
+-r requirements.txt
+reportlab>=4,<6
+pypdf>=4,<8

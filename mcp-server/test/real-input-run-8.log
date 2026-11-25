@@ -1,0 +1,55 @@
+HELPER_SHA256 42b2996438d490a423b0df1aae3ed86bb0a7e99925bc6f4c3bc1da54336dcff1
+✔ real: permissions and displays (3326.243792ms)
+CALIBRATION {"sx":1,"sy":0.9991209166704633,"ox":80,"oy":147.87539979042327,"residual":0.20147307043114893,"dpr":2,"screenX":80,"screenY":60,"warnings":[]}
+✔ real: calibration against the actual window (Retina-aware) (702.411333ms)
+✔ real: click increments counter, verified (1368.958542ms)
+✔ real: SPA navigation click (1252.121875ms)
+✔ real: navigate via native address bar to the form page (1874.419084ms)
+TYPING_MS 7999
+MSG "multi\nline ünïcode ✓"
+✔ real: type into text field (model timing) and verify value; password by length (18469.975958ms)
+✔ real: replace + select-all shortcut path (3320.232666ms)
+SCROLL {"requested":800,"achieved":800,"remaining":0,"scrollBefore":0,"scrollAfter":800} []
+✔ real: scrolling measures achieved displacement (gain calibration) (4003.358375ms)
+CANCEL_LATENCY_MS_after_injection 288
+✔ real: manual mouse movement (cursor divergence) cancels an in-flight action immediately (4309.708375ms)
+✔ real: untagged physical mouse event is caught by the event tap (1348.557958ms)
+KEY_CANCEL cancelled CANCELLED { reason: 'user_input', typedCharacters: 8 }
+✔ real: untagged physical keypress cancels typing (4536.20625ms)
+✔ real: after cancellation nothing is left pressed; explicit resume restores control (2331.796792ms)
+✔ real: IDLE human input (mouse move/warp/keypress) is ignored: no cancel, no latch, no releaseAll side effects (3800.773375ms)
+SHIFT_PRECONDITION {"keys":{"ctrlKey":false,"optKey":false,"cmdKey":false,"shiftKey":true},"flags":{"shift":true,"command":false,"option":false,"control":false}}
+SHIFT_AFTER_CANCEL {"keys":{"ctrlKey":false,"shiftKey":true,"cmdKey":false,"optKey":false},"helperPressedKeys":0,"helperPressedButtons":0}
+✔ real: cancelling mid-action does NOT release a modifier the human is holding (Shift stays down), and releases only automation-pressed inputs (4417.915083ms)
+✔ real: a button the AUTOMATION pressed is released on cancel (page sees mouseup after cancelAll) (2776.875167ms)
+HSCROLL_RIGHT {"requested":300,"achieved":300,"remaining":0,"scrollBefore":0,"scrollAfter":300} undefined
+✔ real: horizontal scroll (dx sign) in an overflow-x container (4079.749333ms)
+HOTKEY_EVENTS ["emergency_stop"]
+✔ real: emergency hotkey Ctrl+Opt+Cmd+. emits emergency_stop (injected chord) (1988.537958ms)
+ZOOM_DPR 2 -> 2.5
+ZOOM_CLICK ok ["Recalibrating: devicePixelRatio changed (zoom or display change)","Browser zoom ≈ 125% detected; calibrated scale 1.250 css→screen"] undefined undefined
+ZOOM_CAL {"sx":1.25,"sy":1.2511085215300906,"residual":0.46437842515140915}
+✔ real: browser zoom 125% (Cmd+= twice): recalibrates and still clicks accurately; then resets (5636.071208ms)
+REAL_TARGET_CLICK ok {"target":{"topRect":{"x":0,"y":325.375,"w":100.4765625,"h":21.5}},"matched":{"ref":"/0.1.13#YnV0dG9ufGJvdHRvbS1idG58fEJvdHRvbSBCdXR0b24","tag":"button","role":"button","name":"Bottom Button","inViewport":false},"scrolledPx":2890,"screenPoint":{"x":141.21896631442286,"y":483.61814501397447},"outcome":"dom_changed"} undefined
+✔ real: click by target text far below the fold (server scrolls with the real wheel, then clicks) (5833.38525ms)
+REAL_NESTED_CLICK ok undefined undefined
+✔ real: click a button inside a nested scroll container (container scrolled by real wheel) (5594.1245ms)
+REAL_TARGET_TYPE ok undefined undefined
+✔ real: type by label into a far field (scrolled in, focused, typed natively) (8696.250292ms)
+✔ real: ambiguous target is refused and moves nothing (2227.909083ms)
+REAL_SELECT ok {"selected":"Yellow","value":"y","changed":true,"matched":{"ref":"/0.1.2.1#c2VsZWN0fGNvbG9yfHw","tag":"select","role":"combobox","name":"Color","inViewport":true},"steps":2} undefined undefined
+REAL_SELECT_BACK ok undefined
+✔ real: native <select> popup: real click + arrow keys + Return picks the option (skipping a disabled one) (6118.322542ms)
+✔ real: custom dropdown (click trigger, click option) (3963.379333ms)
+REAL_HOVER ok undefined
+✔ real: hover opens a hover menu (no click), then click its link (3928.339916ms)
+REAL_LINK_NAV ok link undefined undefined
+✔ real: navigate by clicking a link (address bar is not used) (1463.311041ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108546.670958

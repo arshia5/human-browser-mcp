@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>GHI Form</title><link rel="stylesheet" href="/style.css"></head><body><h1>Form</h1>
+<form id="f" onsubmit="event.preventDefault();document.getElementById('result').textContent='submitted:'+document.getElementById('name').value.length">
+<label for="name">Name</label><br><input id="name" name="name" autocomplete="off"><br>
+<label for="pw">Password</label><br><input id="pw" name="password" type="password"><br>
+<label for="email">Email</label><br><input id="email" name="email" type="email"><br>
+<label for="ro">Read only</label><br><input id="ro" value="fixed" readonly><br>
+<input id="dis" disabled value="nope"><br>
+<label for="msg">Message</label><br><textarea id="msg" rows="3"></textarea><br>
+<div id="ce" contenteditable="true" class="box" style="min-height:30px">edit me</div>
+<select id="sel"><option>one</option><option>two</option></select> <label><input id="chk" type="checkbox"> check</label><br>
+<button id="submit" type="submit">Submit</button><button id="delete" type="button" data-destructive="true">Delete account</button></form>
+<p id="result"></p><p id="focuslog"></p>
+<script>document.addEventListener('focusin',e=>{document.getElementById('focuslog').textContent='focus:'+(e.target.id||e.target.tagName)});
+document.getElementById('delete').onclick=()=>{document.getElementById('result').textContent='deleted!'};
+// steals focus after 600ms when the 'steal' query param is set (focus-change failure scenario)
+if(location.search.includes('steal')){document.getElementById('name').addEventListener('input',()=>{setTimeout(()=>document.getElementById('email').focus(),0)},{once:true})}
+</script></body></html>

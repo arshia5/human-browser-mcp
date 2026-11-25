@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Re-render</title></head><body><h1>Re-render</h1>
+<div id="wrap"><div id="inner"><input id="q" name="q" aria-label="Search box"></div></div><div id="echo"></div>
+<script>function wire(el){el.addEventListener('input',()=>{document.getElementById('echo').textContent=el.value;if(!window.__done){window.__done=1;const old=el,n=old.cloneNode();n.value=old.value;const w=document.getElementById('wrap'),x=document.createElement('div');x.id='moved';x.appendChild(document.createElement('span'));x.appendChild(n);w.innerHTML='';w.appendChild(x);n.focus();n.setSelectionRange(n.value.length,n.value.length);wire(n)}})}
+wire(document.getElementById('q'))</script></body></html>

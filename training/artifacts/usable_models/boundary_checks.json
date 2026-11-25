@@ -1,0 +1,12 @@
+{
+  "forced_bounds_fallback": true,
+  "render_rates_hz": [
+    20,
+    60,
+    120,
+    240,
+    1000
+  ],
+  "corrupt_weights_rejected": true,
+  "checks_passed": true
+}

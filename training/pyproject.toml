@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "human-interaction-models"
+version = "0.3.0"
+description = "Data-trained stochastic mouse paths, scrolling profiles, and typing schedules"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.12", "torch>=2.2,<3", "scikit-learn>=1.4,<2", "pandas>=2.2"]
+
+[project.scripts]
+human-motion = "human_motion.generate:main"
+
+[tool.setuptools.packages.find]
+include = ["human_motion*"]

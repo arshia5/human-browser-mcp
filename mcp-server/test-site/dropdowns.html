@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Dropdowns</title><style>
+body{font:16px sans-serif;margin:20px}.dd{position:relative;display:inline-block}.menu{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid #888;min-width:160px;z-index:3}.menu.open{display:block}
+.menu div{padding:6px 10px;cursor:pointer}.menu div:hover{background:#def}.hv:hover .hmenu{display:block}.hmenu{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid #888}.hmenu a{display:block;padding:6px 10px}
+.hv{position:relative;display:inline-block;padding:8px;border:1px solid #666}</style></head><body>
+<h1>Dropdowns</h1><div id="out">none</div>
+<p><label for="color">Color</label> <select id="color"><option value="r">Red</option><option value="g">Green</option><option value="b" disabled>Blue (off)</option><option value="y">Yellow</option><option value="p">Purple</option></select></p>
+<p><label for="empty">Empty one</label> <select id="empty"><option value="" selected>-- choose --</option><option value="a">Alpha</option><option value="b">Beta</option></select></p>
+<div class="dd"><button id="dd-btn" aria-haspopup="listbox" onclick="document.getElementById('dd-menu').classList.toggle('open')">Pick size</button>
+<div class="menu" id="dd-menu" role="listbox"><div role="option" onclick="pick('Small')">Small</div><div role="option" onclick="pick('Medium')">Medium</div><div role="option" onclick="pick('Large')">Large</div></div></div>
+<div style="height:40px"></div><div class="hv" id="hv">Products<div class="hmenu" id="hmenu"><a href="/about.html" id="hv-about">About us</a></div></div>
+<div class="dd" style="margin-left:30px"><button id="vd-btn" onclick="toggleV()">Pick country</button>
+<div class="menu" id="vd-menu" role="listbox" style="height:120px;overflow:auto;width:200px"><div id="vd-spacer" style="height:6000px;position:relative"></div></div></div>
+<button id="late-btn" style="display:none" onclick="document.getElementById('out').textContent='late clicked'">Late arrival</button>
+<script>setTimeout(()=>{document.getElementById('late-btn').style.display='inline-block'},1200);
+const vm=document.getElementById('vd-menu'),vs=document.getElementById('vd-spacer');function vrender(){const f=Math.floor(vm.scrollTop/30);vs.querySelectorAll('.vo').forEach(e=>e.remove());for(let i=f;i<Math.min(200,f+6);i++){const d=document.createElement('div');d.className='vo';d.setAttribute('role','option');d.style.cssText='position:absolute;left:0;right:0;height:30px;top:'+i*30+'px';d.textContent='Country '+i;d.onclick=()=>{document.getElementById('out').textContent='country '+i;vm.classList.remove('open')};vs.appendChild(d)}}
+vm.addEventListener('scroll',vrender);function toggleV(){vm.classList.toggle('open');vrender()}
+function pick(x){document.getElementById('out').textContent='picked '+x;document.getElementById('dd-menu').classList.remove('open')}
+document.getElementById('color').addEventListener('change',e=>{document.getElementById('out').textContent='color '+e.target.value})
+document.getElementById('empty').addEventListener('change',e=>{document.getElementById('out').textContent='empty '+e.target.value})</script></body></html>

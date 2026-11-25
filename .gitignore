@@ -1,0 +1,48 @@
+# ---------- OS / editors ----------
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# ---------- AI-tool local state ----------
+.claude/
+.opencode/
+.cursor/
+
+# ---------- secrets ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Python (training/) ----------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Raw datasets are never committed (see training/data/README.md and MODEL_LICENSES.md)
+training/data/*
+!training/data/README.md
+
+# Everything under artifacts/ is regenerable except the released model bundle
+training/artifacts/*
+!training/artifacts/usable_models/
+
+# Generated outputs and scratch space (published reports live in docs/reports/)
+training/output/
+training/tmp/
+
+# ---------- Node / TypeScript (mcp-server/) ----------
+node_modules/
+mcp-server/dist/
+*.tgz
+npm-debug.log*
+
+# Locally built test helper (built from mcp-server/test/native/inject.swift)
+mcp-server/test/native/inject
+
+# Local install/test scratch directories
+installed/

@@ -1,0 +1,62 @@
+{
+  "name": "human-browser-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server: read-only Playwright observation + native macOS input with model-driven timing, for authorized browser automation, accessibility testing and HCI research.",
+  "type": "module",
+  "bin": {
+    "human-browser-mcp": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "models/*.onnx",
+    "models/*.json",
+    "native/bin",
+    "README.md",
+    "MODEL_LICENSES.md",
+    "LICENSE",
+    "AGENT_GUIDE.md",
+    "LICENSING.md",
+    "ARCHITECTURE.md",
+    "MODELS.md",
+    "TEST_REPORT.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "os": [
+    "darwin"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:native": "bash scripts/build_native.sh",
+    "test": "node --import tsx --test --test-concurrency=1 --test-timeout=300000 test/*.test.ts",
+    "prepack": "npm run build && node scripts/check_package.mjs",
+    "verify:models": "../.venv/bin/python scripts/export_models.py",
+    "prepublishOnly": "node -e \"if(process.env.HBM_ALLOW_PUBLISH!=='1'){console.error('Publishing is blocked: explicit authorization required (set HBM_ALLOW_PUBLISH=1).');process.exit(1)}\"",
+    "export:models": "../.venv/bin/python scripts/export_models.py",
+    "demo:gif": "node --import tsx scripts/make_demo_gif.ts"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "private": false,
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "onnxruntime-node": "^1.31.1",
+    "playwright-core": "^1.65.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "keywords": [
+    "mcp",
+    "browser",
+    "accessibility",
+    "hci",
+    "playwright",
+    "onnx",
+    "macos"
+  ]
+}

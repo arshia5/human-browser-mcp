@@ -1,0 +1,17 @@
+ABCurves static v2.0.0
+Optima Manent
+https://github.com/optima-manent/ABCurves
+CC BY 4.0
+Mouse function centers; independently transformed and modeled
+
+The Eye of the Typer, ETRA 2018
+Brown HCI Group / Papoutsaki et al.
+https://webgazer.cs.brown.edu/data/
+Public research download; website footer GPLv3, no separate dataset-specific license identified. Preserve original attribution and check redistribution terms before publishing the stored trajectory centers.
+Rendered scroll profiles
+
+136M Keystrokes, CHI 2018
+Dhakal, Feit, Kristensson and Oulasvirta
+https://userinterfaces.aalto.fi/136Mkeystrokes/
+Research and non-commercial use with attribution
+Typing weights and anonymous aggregate tempo styles

@@ -1,0 +1,108 @@
+tools: 26
+  permission_diagnostics {} -> ok (14 ms)
+permissions: {"provider":"macos-coregraphics","simulated":false,"permissions":{"accessibility":true,"inputMonitoring":true,"eventTap":true,"note":"Permissions are attributed to the responsible process (usually the
+
+== example.com
+  browser_launch {"url":"https://example.com/"} -> ok (1441 ms)
+PASS [example.com] launch 
+  click {"target":{"role":"link","text":"Learn more"}} -> ok (2529 ms)
+PASS [example.com] click link (below the fold) navigation
+  tabs_list {} -> ok (12 ms)
+PASS [example.com] landed on iana.org https://www.iana.org/help/example-domains
+
+== quotes
+  browser_launch {"url":"https://quotes.toscrape.com/"} -> ok (1114 ms)
+  page_snapshot {"maxElements":1,"includeText":true,"maxText":500} -> ok (12 ms)
+PASS [quotes] read page text Quotes to Scrape  Login  “The world as we have created it is
+  click {"target":{"role":"link","text":"Next"}} -> ok (4712 ms)
+  tabs_list {} -> ok (10 ms)
+PASS [quotes] click Next (below the fold, auto-scroll) 
+  scroll_to {"target":{"text":"GoodReads.com"}} -> ok (1950 ms)
+PASS [quotes] scroll_to footer link 
+  click {"target":{"text":"(about)","nth":0}} -> ok (4072 ms)
+  tabs_list {} -> ok (11 ms)
+PASS [quotes] click first (about) 
+  navigate {"url":"https://quotes.toscrape.com/"} -> ok (1593 ms)
+PASS [quotes] navigate home by clicking a link 
+  find_elements {"target":{"selector":".quote .text"}} -> ok (7 ms)
+PASS [quotes] find_elements quotes total=10
+
+== books
+  browser_launch {"url":"https://books.toscrape.com/"} -> ok (1274 ms)
+  click {"target":{"role":"link","text":"Travel"}} -> ok (2066 ms)
+  tabs_list {} -> ok (12 ms)
+PASS [books] click category Travel 
+  click {"target":{"selector":"h3 a","nth":0}} -> ok (2046 ms)
+  tabs_list {} -> ok (10 ms)
+PASS [books] open first book 
+  scroll_to {"target":{"text":"Product Information"}} -> ok (1361 ms)
+PASS [books] scroll_to Product Information 
+  navigate {"url":"https://books.toscrape.com/index.html"} -> ok (4217 ms)
+PASS [books] navigate home via Home link 
+
+== internet
+  browser_launch {"url":"https://the-internet.herokuapp.com/"} -> ok (1105 ms)
+  click {"target":{"role":"link","name":"Dropdown","exact":true}} -> ok (3933 ms)
+  tabs_list {} -> ok (11 ms)
+PASS [internet] open Dropdown page 
+  select_option {"target":{"selector":"#dropdown"},"option":"Option 2"} -> ok (2019 ms)
+  find_elements {"target":{"selector":"#dropdown"}} -> ok (3 ms)
+PASS [internet] native <select> -> Option 2 {"selected":"Option 2","value":"2","changed":true,"matched":{"ref":"/0.1.3.1.0.1#c2VsZWN0fGRyb3Bkb3d
+  press_key {"key":"[","modifiers":["cmd"]} -> ok (322 ms)
+  click {"target":{"role":"link","name":"Hovers","exact":true}} -> ok (2226 ms)
+  hover {"target":{"selector":".figure","nth":1}} -> ok (990 ms)
+  find_elements {"target":{"text":"View profile"}} -> ok (6 ms)
+PASS [internet] hover reveals caption 
+  press_key {"key":"[","modifiers":["cmd"]} -> ok (325 ms)
+  click {"target":{"role":"link","name":"Checkboxes","exact":true}} -> ok (1735 ms)
+  click {"target":{"selector":"input[type=checkbox]","nth":0}} -> ok (924 ms)
+PASS [internet] tick checkbox element_state_changed
+  press_key {"key":"[","modifiers":["cmd"]} -> ok (333 ms)
+  click {"target":{"role":"link","name":"Key Presses","exact":true}} -> ok (1424 ms)
+  click {"target":{"selector":"#target"}} -> partial (2496 ms)
+  press_key {"key":"a"} -> ok (335 ms)
+  page_snapshot {"maxElements":1,"includeText":true,"maxText":300} -> ok (7 ms)
+PASS [internet] key press echoed by the page red by Elemental Selenium and Sauce Labs
+  press_key {"key":"[","modifiers":["cmd"]} -> ok (325 ms)
+  click {"target":{"role":"link","name":"Infinite Scroll","exact":true}} -> ok (1602 ms)
+  document_geometry {} -> ok (11 ms)
+  scroll {"direction":"down","amount":2500} -> partial (4156 ms)
+  scroll {"direction":"down","amount":2500} -> partial (4583 ms)
+  document_geometry {} -> ok (4 ms)
+PASS [internet] infinite scroll loads more height 1091 -> 6371
+
+== wikipedia
+  browser_launch {"url":"https://en.wikipedia.org/wiki/Main_Page"} -> ok (691 ms)
+  type_text {"target":{"selector":"input[name=search]","waitMs":1000},"text":"Alan Turing"} -> cancelled CANCELLED: Cancelled: user_input (1196 ms)
+  click {"target":{"role":"button","text":"Search"}} -> failed RESUME_REQUIRED: Input is cancelled (user_input); call resume with explicit authorization (1 ms)
+  type_text {"target":{"selector":"input[name=search]"},"text":"Alan Turing"} -> failed RESUME_REQUIRED: Input is cancelled (user_input); call resume with explicit authorization (0 ms)
+ISSUE [wikipedia] type in search box Input is cancelled (user_input); call resume with explicit authorization
+  press_key {"key":"return"} -> failed RESUME_REQUIRED: Input is cancelled (user_input); call resume with explicit authorization (1 ms)
+  tabs_list {} -> ok (7 ms)
+ISSUE [wikipedia] search submitted https://en.wikipedia.org/wiki/Main_Page
+  scroll_to {"target":{"role":"heading","text":"References"}} -> failed RESUME_REQUIRED: Input is cancelled (user_input); call resume with explicit authorization (1 ms)
+ISSUE [wikipedia] scroll_to References heading Input is cancelled (user_input); call resume with explicit authorization
+
+== hackernews
+  browser_launch {"url":"https://news.ycombinator.com/"} -> ok (1654 ms)
+  click {"target":{"role":"link","text":"more","exact":true}} -> failed RESUME_REQUIRED: Input is cancelled (user_input); call resume with explicit authorization (3 ms)
+ISSUE [hackernews] click "more" at page bottom Input is cancelled (user_input); call resume with explicit authorization
+  click {"target":{"selector":"a[href^=\"item?id\"]","text":"comment","nth":0}} -> failed RESUME_REQUIRED: Input is cancelled (user_input); call resume with explicit authorization (1 ms)
+ISSUE [hackernews] open a comments page Input is cancelled (user_input); call resume with explicit authorization
+
+== python
+  browser_launch {"url":"https://www.python.org/"} -> ok (774 ms)
+  hover {"target":{"role":"link","text":"Downloads","exact":true,"nth":0}} -> failed RESUME_REQUIRED: Input is cancelled (user_input); call resume with explicit authorization (1 ms)
+  find_elements {"target":{"text":"Windows","exact":true}} -> ok (5 ms)
+ISSUE [python] hover menu shows submenu Input is cancelled (user_input); call resume with explicit authorization
+  click {"target":{"role":"link","text":"Windows","exact":true}} -> failed RESUME_REQUIRED: Input is cancelled (user_input); call resume with explicit authorization (1 ms)
+ISSUE [python] click submenu item Input is cancelled (user_input); call resume with explicit authorization
+
+SUMMARY 19/26 steps ok
+ ISSUE {"site":"wikipedia","step":"type in search box","ok":false,"detail":"Input is cancelled (user_input); call resume with explicit authorization"}
+ ISSUE {"site":"wikipedia","step":"search submitted","ok":false,"detail":"https://en.wikipedia.org/wiki/Main_Page"}
+ ISSUE {"site":"wikipedia","step":"scroll_to References heading","ok":false,"detail":"Input is cancelled (user_input); call resume with explicit authorization"}
+ ISSUE {"site":"hackernews","step":"click \"more\" at page bottom","ok":false,"detail":"Input is cancelled (user_input); call resume with explicit authorization"}
+ ISSUE {"site":"hackernews","step":"open a comments page","ok":false,"detail":"Input is cancelled (user_input); call resume with explicit authorization"}
+ ISSUE {"site":"python","step":"hover menu shows submenu","ok":false,"detail":"Input is cancelled (user_input); call resume with explicit authorization"}
+ ISSUE {"site":"python","step":"click submenu item","ok":false,"detail":"Input is cancelled (user_input); call resume with explicit authorization"}

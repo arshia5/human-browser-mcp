@@ -1,0 +1,32 @@
+{
+  "mouse_cases": 507,
+  "scroll_cases": 12,
+  "checks_passed": true,
+  "mouse_latency_ms": {
+    "p50": 0.7550411392003298,
+    "p95": 0.9780829772353171,
+    "max": 3.181458916515112
+  },
+  "mouse_latency_p95_under_50ms": true,
+  "load_ms": 79.91033303551376,
+  "peak_process_memory_MiB": 382.78125,
+  "bounded_projection_count": 0,
+  "minimum_bound_residual_scale": 1.0,
+  "long_scroll_bouts": {
+    "0": 0,
+    "1": 1,
+    "-1": 1,
+    "10": 1,
+    "-10": 1,
+    "800": 1,
+    "-800": 1,
+    "5000": 3,
+    "-5000": 3,
+    "12000": 7,
+    "-12000": 7,
+    "100000": 56
+  },
+  "reproducibility": "Identical seed produces identical schedules; different seeds produce different schedules",
+  "typing_scope": "Printable ASCII, including every supported character and a >10000-character stress sequence",
+  "clock": "time.perf_counter, actual CPU runtime"
+}

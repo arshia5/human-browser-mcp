@@ -1,0 +1,9 @@
+* text=auto
+*.onnx binary
+*.npz binary
+*.pt binary
+*.png binary
+*.gif binary
+*.pdf binary
+mcp-server/native/bin/ghi-input binary
+*.ipynb linguist-generated

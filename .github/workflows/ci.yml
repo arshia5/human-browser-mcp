@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  mcp-server:
+    name: MCP server (build, package gate, unit tests)
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: mcp-server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mcp-server/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Packaging gate (model sha256, universal helper, signature)
+        run: node scripts/check_package.mjs
+      - name: Deterministic tests (no browser)
+        run: node --import tsx --test --test-concurrency=1 test/core.test.ts test/models.test.ts test/pchip.test.ts test/isolation.test.ts
+
+  mcp-server-browser:
+    name: MCP server (headless-Chrome simulation tests)
+    runs-on: macos-latest
+    continue-on-error: true   # not yet validated on GitHub runners; real-input tests are never run in CI
+    defaults:
+      run:
+        working-directory: mcp-server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mcp-server/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  training-syntax:
+    name: Training code (syntax check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m compileall -q training/human_motion training/scripts training/tests

@@ -1,0 +1,94 @@
+HELPER_SHA256 c2962ed0e9c4ca8b7e033c49c15b0fd5e3e1da8697d184ec90907fc9e3cb61ab
+✔ real: permissions and displays (3574.736ms)
+✖ real: calibration against the actual window (Retina-aware) (336.175459ms)
+✔ real: click increments counter, verified (1732.940917ms)
+✔ real: SPA navigation click (1251.959917ms)
+✔ real: navigate via native address bar to the form page (1875.074583ms)
+TYPING_MS 8011
+MSG "multi\nline ünïcode ✓"
+✔ real: type into text field (model timing) and verify value; password by length (18450.286834ms)
+✖ real: replace + select-all shortcut path (566.71425ms)
+SCROLL undefined []
+✖ real: scrolling measures achieved displacement (gain calibration) (2239.249916ms)
+CANCEL_LATENCY_MS_after_injection 276
+✔ real: manual mouse movement (cursor divergence) cancels an in-flight action immediately (4281.503625ms)
+✔ real: untagged physical mouse event is caught by the event tap (1366.271833ms)
+KEY_CANCEL cancelled CANCELLED { reason: 'user_input', typedCharacters: 5 }
+✔ real: untagged physical keypress cancels typing (4546.977667ms)
+✔ real: after cancellation nothing is left pressed; explicit resume restores control (2470.263417ms)
+✔ real: IDLE human input (mouse move/warp/keypress) is ignored: no cancel, no latch, no releaseAll side effects (3465.214833ms)
+SHIFT_PRECONDITION {"keys":{"cmdKey":false,"optKey":false,"shiftKey":true,"ctrlKey":false},"flags":{"shift":true,"option":false,"control":false,"command":false}}
+SHIFT_AFTER_CANCEL {"keys":{"cmdKey":false,"optKey":false,"shiftKey":true,"ctrlKey":false},"helperPressedKeys":0,"helperPressedButtons":0}
+✔ real: cancelling mid-action does NOT release a modifier the human is holding (Shift stays down), and releases only automation-pressed inputs (4178.68425ms)
+✔ real: a button the AUTOMATION pressed is released on cancel (page sees mouseup after cancelAll) (2780.070875ms)
+HSCROLL_RIGHT {"requested":300,"achieved":300,"remaining":0,"scrollBefore":0,"scrollAfter":300} undefined
+✔ real: horizontal scroll (dx sign) in an overflow-x container (3860.24625ms)
+HOTKEY_EVENTS ["emergency_stop"]
+✔ real: emergency hotkey Ctrl+Opt+Cmd+. emits emergency_stop (injected chord) (1981.584834ms)
+ZOOM_DPR 2 -> 2.5
+ZOOM_CLICK ok ["Recalibrating: devicePixelRatio changed (zoom or display change)","Browser zoom ≈ 125% detected; calibrated scale 1.250 css→screen"] undefined undefined
+ZOOM_CAL {"sx":1.25,"sy":1.2511085215300906,"residual":0.46437842515140915}
+✔ real: browser zoom 125% (Cmd+= twice): recalibrates and still clicks accurately; then resets (5886.139209ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 15
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65878.467167
+
+✖ failing tests:
+
+test at test/e2e_real.test.ts:1:2544
+✖ real: calibration against the actual window (Retina-aware) (336.175459ms)
+  Error [AutomationError]: Cancelled: user_input
+      at InputController.cancelAll (<repo>/mcp-server/src/native/controller.ts:32:50)
+      at InputController.handleUser (<repo>/mcp-server/src/native/controller.ts:28:15)
+      at <anonymous> (<repo>/mcp-server/src/native/controller.ts:14:99)
+      at <anonymous> (<repo>/mcp-server/src/native/nativeProvider.ts:35:74)
+      at Set.forEach (<anonymous>)
+      at Interface.<anonymous> (<repo>/mcp-server/src/native/nativeProvider.ts:35:59)
+      at Interface.emit (node:events:514:20)
+      at [_onLine] [as _onLine] (node:internal/readline/interface:477:12)
+      at [_normalWrite] [as _normalWrite] (node:internal/readline/interface:675:18)
+      at Socket.ondata (node:internal/readline/interface:271:23) {
+    code: 'CANCELLED',
+    details: { reason: 'user_input' }
+  }
+
+test at test/e2e_real.test.ts:1:4770
+✖ real: replace + select-all shortcut path (566.71425ms)
+  AssertionError [ERR_ASSERTION]: {"status":"cancelled","actionId":"act_bbc8de24-6ee","durationMs":252,"state":"CANCELLED","warnings":[],"error":{"code":"CANCELLED","message":"Cancelled: user_input","details":{"reason":"user_input"}}}
+  
+  'cancelled' !== 'ok'
+  
+      at TestContext.<anonymous> (<repo>/mcp-server/test/e2e_real.test.ts:45:154)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'cancelled',
+    expected: 'ok',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/e2e_real.test.ts:1:5020
+✖ real: scrolling measures achieved displacement (gain calibration) (2239.249916ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(['ok', 'partial'].includes(r.status))
+  
+      at TestContext.<anonymous> (<repo>/mcp-server/test/e2e_real.test.ts:48:138)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,171 @@
+{
+ "schema": "ghi.model_manifest.v1",
+ "manifest_version": "1.0.0",
+ "source_bundle": "training/artifacts/usable_models",
+ "models": {
+  "mouse": {
+   "version": "mouse-sampler-1.0.0",
+   "file": "mouse_sampler.onnx",
+   "source": "mouse_model.npz",
+   "source_sha256": "53dff5ea022b3638e13a00f9eefad64e493c6e69d4fa1497ee36290992bf506f",
+   "sha256": "0529344cae8d5b3f9f8fa348f29718e702c6ac1b04dd857bd273164d04de9219",
+   "bytes": 24995280,
+   "format": "onnx opset 17",
+   "inputs": [
+    "cond[n,3]",
+    "u_choice[n]",
+    "j_pick[n]",
+    "alpha[n]"
+   ],
+   "outputs": [
+    "trajectory[n,125]"
+   ],
+   "config": {
+    "neighbors": 300.0,
+    "blend": 0.03,
+    "shape_neighbors": 12.0,
+    "seed": 42.0
+   },
+   "note": "kNN sampler re-expressed as tensor ops; random draws are explicit inputs. Original is non-neural.",
+   "parity": {
+    "max_abs_diff_untied_rows": 1.1920928955078125e-07,
+    "rows_compared": 123,
+    "rows_with_tied_neighbour_distances_checked_for_validity_only": 84,
+    "trials": 40,
+    "latency_ms_p50": 0.24606194347143173,
+    "latency_ms_p95": 0.2754668472334742
+   }
+  },
+  "scroll": {
+   "version": "scroll-sampler-1.0.0",
+   "file": "scroll_sampler.onnx",
+   "source": "scroll_model.npz",
+   "source_sha256": "c8ecc19c6b9951302c4589c9da0fb300badba463bc633f6214b753cd6ae8f759",
+   "sha256": "bb95be25c98022a50a9b7ddbdd1df3b06dbd4dda8a6fdce40ad137174ea7fd5a",
+   "bytes": 751550,
+   "format": "onnx opset 17",
+   "inputs": [
+    "cond[n,2]",
+    "u_choice[n]",
+    "j_pick[n]",
+    "alpha[n]"
+   ],
+   "outputs": [
+    "trajectory[n,64]"
+   ],
+   "config": {
+    "neighbors": 10.0,
+    "blend": 0.03,
+    "shape_neighbors": 12.0,
+    "seed": 42.0
+   },
+   "note": "kNN sampler re-expressed as tensor ops; random draws are explicit inputs. Original is non-neural.",
+   "parity": {
+    "max_abs_diff_untied_rows": 2.384185791015625e-07,
+    "rows_compared": 123,
+    "rows_with_tied_neighbour_distances_checked_for_validity_only": 118,
+    "trials": 40,
+    "latency_ms_p50": 0.04066689871251583,
+    "latency_ms_p95": 0.0438335700891912
+   }
+  },
+  "typing": {
+   "version": "typing-tempo-1.0.0",
+   "file": "typing_tempo.onnx",
+   "source": "typing_model.pt",
+   "source_sha256": "c930492a4bc0339bd5d8d975f3f6e19f5c7659ab611f90184e3f2d3666f4732a",
+   "sha256": "ab29aa883bf0c1e2d5c99988a9d8677200674e2a5d428da39d3ef42b9712d45d",
+   "bytes": 115208,
+   "format": "onnx opset 17",
+   "inputs": [
+    "pairs[b,len,2] int64 (ord-31)"
+   ],
+   "outputs": [
+    "logw",
+    "mu",
+    "sd",
+    "phi"
+   ],
+   "styles_file": "typing_styles.json",
+   "styles_sha256": "403a12d4dc513e304bae0515be23c5626a531251728b659057df95c2dc8181c6",
+   "scope": "printable ASCII only",
+   "note": "AR sampling loop is implemented in TypeScript.",
+   "parity": {
+    "max_abs_diff": 3.814697265625e-06,
+    "all_ascii_pairs": 9025,
+    "latency_ms_p50": 0.09777059312909842,
+    "latency_ms_p95": 0.10409834794700146
+   }
+  }
+ },
+ "not_converted": [
+  {
+   "file": "training/artifacts/full_training/mouse_cvae.pt",
+   "reason": "superseded baseline (CVAE/flow/MDN/smoke); not a release default"
+  },
+  {
+   "file": "training/artifacts/full_training/scroll_cvae.pt",
+   "reason": "superseded baseline (CVAE/flow/MDN/smoke); not a release default"
+  },
+  {
+   "file": "training/artifacts/full_training/typing_mdn.pt",
+   "reason": "superseded baseline (CVAE/flow/MDN/smoke); not a release default"
+  },
+  {
+   "file": "training/artifacts/notebook_smoke_mouse_cvae.pt",
+   "reason": "superseded baseline (CVAE/flow/MDN/smoke); not a release default"
+  },
+  {
+   "file": "training/artifacts/notebook_smoke_scroll_cvae.pt",
+   "reason": "superseded baseline (CVAE/flow/MDN/smoke); not a release default"
+  },
+  {
+   "file": "training/artifacts/notebook_smoke_typing_mdn.pt",
+   "reason": "superseded baseline (CVAE/flow/MDN/smoke); not a release default"
+  },
+  {
+   "file": "training/artifacts/pointing_v3/baselines/mouse_cvae.pt",
+   "reason": "superseded baseline (CVAE/flow/MDN/smoke); not a release default"
+  },
+  {
+   "file": "training/artifacts/pointing_v3/baselines/mouse_flow.pt",
+   "reason": "superseded baseline (CVAE/flow/MDN/smoke); not a release default"
+  },
+  {
+   "file": "training/artifacts/research_v2/eott_mouse_flow.pt",
+   "reason": "superseded baseline (CVAE/flow/MDN/smoke); not a release default"
+  },
+  {
+   "file": "training/artifacts/research_v2/shen_mouse_flow.pt",
+   "reason": "superseded baseline (CVAE/flow/MDN/smoke); not a release default"
+  },
+  {
+   "file": "training/artifacts/research_v2/typing_tempo_ar.pt",
+   "reason": "superseded baseline (CVAE/flow/MDN/smoke); not a release default"
+  },
+  {
+   "file": "training/artifacts/smoke_mouse.pt",
+   "reason": "superseded baseline (CVAE/flow/MDN/smoke); not a release default"
+  },
+  {
+   "file": "training/artifacts/smoke_scroll.pt",
+   "reason": "superseded baseline (CVAE/flow/MDN/smoke); not a release default"
+  },
+  {
+   "file": "training/artifacts/smoke_typing.pt",
+   "reason": "superseded baseline (CVAE/flow/MDN/smoke); not a release default"
+  }
+ ],
+ "registry_sha256": "e762094f6239a63edd2de51915958eff38148d2a946c312616c51d3f69cd721c",
+ "environment": {
+  "torch": "2.15.0",
+  "onnx": "1.23.2",
+  "onnxruntime": "1.32.0",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O"
+ },
+ "licensing": {
+  "mouse": "ABCurves CC BY 4.0 (derived trajectories)",
+  "scroll": "EOTT-derived centers; redistribution terms unclear (see LICENSING.md)",
+  "typing": "136M Keystrokes: research/non-commercial with attribution"
+ }
+}

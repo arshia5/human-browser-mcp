@@ -1,0 +1,108 @@
+tools: 26
+  permission_diagnostics {} -> ok (14 ms)
+permissions: {"provider":"macos-coregraphics","simulated":false,"permissions":{"accessibility":true,"postEvent":true,"inputMonitoring":true,"pid":74258,"eventTap":true,"note":"Permissions are attributed to the res
+
+== example.com
+  browser_launch {"url":"https://example.com/"} -> ok (811 ms)
+PASS [example.com] launch 
+  click {"target":{"role":"link","text":"Learn more"}} -> ok (2720 ms)
+PASS [example.com] click link (below the fold) navigation
+  tabs_list {} -> ok (9 ms)
+PASS [example.com] landed on iana.org https://www.iana.org/help/example-domains
+
+== quotes
+  browser_launch {"url":"https://quotes.toscrape.com/"} -> ok (1102 ms)
+  page_snapshot {"maxElements":1,"includeText":true,"maxText":500} -> ok (15 ms)
+PASS [quotes] read page text Quotes to Scrape  Login  “The world as we have created it is
+  click {"target":{"role":"link","text":"Next"}} -> ok (3778 ms)
+  tabs_list {} -> ok (12 ms)
+PASS [quotes] click Next (below the fold, auto-scroll) 
+  scroll_to {"target":{"text":"GoodReads.com"}} -> ok (4197 ms)
+PASS [quotes] scroll_to footer link 
+  click {"target":{"text":"(about)","nth":0}} -> ok (2679 ms)
+  tabs_list {} -> ok (8 ms)
+PASS [quotes] click first (about) 
+  navigate {"url":"https://quotes.toscrape.com/"} -> ok (1487 ms)
+PASS [quotes] navigate home by clicking a link 
+  find_elements {"target":{"selector":".quote .text"}} -> ok (11 ms)
+PASS [quotes] find_elements quotes total=10
+
+== books
+  browser_launch {"url":"https://books.toscrape.com/"} -> ok (1233 ms)
+  click {"target":{"role":"link","text":"Travel"}} -> ok (1805 ms)
+  tabs_list {} -> ok (13 ms)
+PASS [books] click category Travel 
+  click {"target":{"selector":"h3 a","nth":0}} -> ok (1093 ms)
+  tabs_list {} -> ok (10 ms)
+PASS [books] open first book 
+  scroll_to {"target":{"text":"Product Information"}} -> ok (1278 ms)
+PASS [books] scroll_to Product Information 
+  navigate {"url":"https://books.toscrape.com/index.html"} -> ok (2555 ms)
+PASS [books] navigate home via Home link 
+
+== internet
+  browser_launch {"url":"https://the-internet.herokuapp.com/"} -> ok (1046 ms)
+  click {"target":{"role":"link","name":"Dropdown","exact":true}} -> ok (3522 ms)
+  tabs_list {} -> ok (10 ms)
+PASS [internet] open Dropdown page 
+  select_option {"target":{"selector":"#dropdown"},"option":"Option 2"} -> ok (2125 ms)
+  find_elements {"target":{"selector":"#dropdown"}} -> ok (2 ms)
+PASS [internet] native <select> -> Option 2 {"selected":"Option 2","value":"2","changed":true,"matched":{"ref":"/0.1.3.1.0.1#c2VsZWN0fGRyb3Bkb3d
+  press_key {"key":"[","modifiers":["cmd"]} -> ok (322 ms)
+  click {"target":{"role":"link","name":"Hovers","exact":true}} -> ok (2920 ms)
+  hover {"target":{"selector":".figure","nth":1}} -> ok (1039 ms)
+  find_elements {"target":{"text":"View profile"}} -> ok (6 ms)
+PASS [internet] hover reveals caption 
+  press_key {"key":"[","modifiers":["cmd"]} -> ok (326 ms)
+  click {"target":{"role":"link","name":"Checkboxes","exact":true}} -> ok (1523 ms)
+  click {"target":{"selector":"input[type=checkbox]","nth":0}} -> ok (1118 ms)
+PASS [internet] tick checkbox element_state_changed
+  press_key {"key":"[","modifiers":["cmd"]} -> ok (326 ms)
+  click {"target":{"role":"link","name":"Key Presses","exact":true}} -> ok (1219 ms)
+  click {"target":{"selector":"#target"}} -> partial (2452 ms)
+  press_key {"key":"a"} -> ok (332 ms)
+  page_snapshot {"maxElements":1,"includeText":true,"maxText":300} -> ok (5 ms)
+PASS [internet] key press echoed by the page red by Elemental Selenium and Sauce Labs
+  press_key {"key":"[","modifiers":["cmd"]} -> ok (321 ms)
+  click {"target":{"role":"link","name":"Infinite Scroll","exact":true}} -> ok (1814 ms)
+  document_geometry {} -> ok (10 ms)
+  scroll {"direction":"down","amount":2500} -> partial (4232 ms)
+  scroll {"direction":"down","amount":2500} -> partial (4723 ms)
+  document_geometry {} -> ok (9 ms)
+PASS [internet] infinite scroll loads more height 1107 -> 6371
+
+== wikipedia
+  browser_launch {"url":"https://en.wikipedia.org/wiki/Main_Page"} -> ok (820 ms)
+  type_text {"target":{"selector":"input[name=search]","waitMs":1000},"text":"Alan Turing"} -> failed FOCUS_LOST: Focus changed while typing (after 3 of 11 characters); typing stopped (1647 ms)
+  click {"target":{"role":"button","text":"Search"}} -> ok (1220 ms)
+  type_text {"target":{"selector":"input[name=search]"},"text":"Alan Turing"} -> failed FOCUS_MISMATCH: Clicking the field did not focus it (726 ms)
+ISSUE [wikipedia] type in search box Clicking the field did not focus it
+  press_key {"key":"return"} -> ok (905 ms)
+  tabs_list {} -> ok (11 ms)
+ISSUE [wikipedia] search submitted https://en.wikipedia.org/w/index.php?search=&title=Special%3ASearch
+  scroll_to {"target":{"role":"heading","text":"References"}} -> failed ELEMENT_NOT_FOUND: No visible element matches {"text":"References","role":"heading"} on "Search - Wikipedia"  (2041 ms)
+ISSUE [wikipedia] scroll_to References heading No visible element matches {"text":"References","role":"heading"} on "Search - Wikipedia" (https://en.wikipedia.org/w/index.php?search=&title=Special%3ASearch); use page_snapshot to see what is on the page (content may need scrolling/loading first)
+
+== hackernews
+  browser_launch {"url":"https://news.ycombinator.com/"} -> ok (1304 ms)
+  click {"target":{"role":"link","text":"more","exact":true}} -> ok (3796 ms)
+  tabs_list {} -> ok (9 ms)
+PASS [hackernews] click "more" at page bottom 
+  click {"target":{"selector":"a[href^=\"item?id\"]","text":"comment","nth":0}} -> partial (2704 ms)
+  tabs_list {} -> ok (13 ms)
+PASS [hackernews] open a comments page 
+
+== python
+  browser_launch {"url":"https://www.python.org/"} -> ok (791 ms)
+  hover {"target":{"role":"link","text":"Downloads","exact":true,"nth":0}} -> ok (1385 ms)
+  find_elements {"target":{"text":"Windows","exact":true}} -> ok (8 ms)
+PASS [python] hover menu shows submenu 
+  click {"target":{"role":"link","text":"Windows","exact":true}} -> ok (1183 ms)
+  tabs_list {} -> ok (11 ms)
+  tabs_list {} -> ok (3 ms)
+PASS [python] click submenu item https://www.python.org/downloads/windows/
+
+SUMMARY 23/26 steps ok
+ ISSUE {"site":"wikipedia","step":"type in search box","ok":false,"detail":"Clicking the field did not focus it"}
+ ISSUE {"site":"wikipedia","step":"search submitted","ok":false,"detail":"https://en.wikipedia.org/w/index.php?search=&title=Special%3ASearch"}
+ ISSUE {"site":"wikipedia","step":"scroll_to References heading","ok":false,"detail":"No visible element matches {\"text\":\"References\",\"role\":\"heading\"} on \"Search - Wikipedia\" (https://en.wikipedia.org/w/index.php?search=&title=Special%3ASearch); use page_snapshot to see what is on the page (content may need scrolling/loading first)"}

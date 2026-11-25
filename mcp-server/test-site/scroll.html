@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>GHI Scroll</title><link rel="stylesheet" href="/style.css"><style>
+#nested{height:200px;overflow:auto;border:2px solid #333;width:400px}#nested div{height:60px;border-bottom:1px solid #ccc}
+#virt{height:240px;overflow:auto;border:2px solid #36c;width:400px;position:relative}#virt .row{position:absolute;left:0;right:0;height:30px;border-bottom:1px solid #ddd}
+.lazy{height:300px;background:#ddd;margin:8px 0}.sticky{position:sticky;top:0;background:#ffd;padding:4px;z-index:3}
+</style></head><body><div class="sticky" id="sticky">Sticky header</div><h1>Scroll</h1>
+<div id="nested"></div><div id="virt"><div id="virt-spacer"></div></div>
+<div id="hscroll" style="width:400px;overflow-x:auto;overflow-y:hidden;border:2px solid #c60;white-space:nowrap;margin:8px 0"><div style="width:2400px;height:40px;background:linear-gradient(90deg,#fdd,#dfd,#ddf)">wide content →</div></div>
+<div id="lazy-wrap"></div><div id="feed"></div><div id="sentinel" style="height:10px"></div><div id="end">END OF PAGE</div>
+<script>
+const nested=document.getElementById('nested');for(let i=0;i<40;i++){const d=document.createElement('div');d.textContent='Nested item '+i;nested.appendChild(d)}
+const virt=document.getElementById('virt'),spacer=document.getElementById('virt-spacer'),N=1000,H=30;spacer.style.height=N*H+'px';
+function render(){const s=virt.scrollTop,first=Math.floor(s/H),last=Math.min(N,first+10);virt.querySelectorAll('.row').forEach(r=>r.remove());for(let i=first;i<last;i++){const r=document.createElement('div');r.className='row';r.style.top=i*H+'px';r.textContent='Virtual row '+i;virt.appendChild(r)}}
+virt.addEventListener('scroll',render);render();
+const wrap=document.getElementById('lazy-wrap');for(let i=0;i<8;i++){const d=document.createElement('div');d.className='lazy';d.dataset.i=i;d.textContent='placeholder '+i;wrap.appendChild(d)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.textContent='LOADED lazy '+e.target.dataset.i;e.target.style.background='#bfb';io.unobserve(e.target)}}));wrap.querySelectorAll('.lazy').forEach(el=>io.observe(el));
+let feedN=0;const feed=document.getElementById('feed');const cap=location.search.includes('endless')?1e9:60;
+function more(){for(let i=0;i<10&&feedN<cap;i++){const d=document.createElement('div');d.className='box';d.textContent='Feed item '+(feedN++);feed.appendChild(d)}}more();
+new IntersectionObserver(es=>{if(es[0].isIntersecting)more()},{rootMargin:'200px'}).observe(document.getElementById('sentinel'));
+</script></body></html>

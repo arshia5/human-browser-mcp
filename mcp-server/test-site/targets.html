@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Targets</title><style>
+body{margin:0;font:16px sans-serif}.hdr{position:sticky;top:0;height:70px;background:#246;color:#fff;z-index:5;padding:8px}
+.sp{height:1500px;background:linear-gradient(#fff,#eef)}#box{height:150px;width:420px;overflow:auto;border:2px solid #080;margin:10px}#box .pad{height:900px}
+#hbox{width:420px;overflow-x:auto;border:2px solid #c60;margin:10px}#hbox .wide{width:2400px;height:60px;position:relative}#hbox button{position:absolute;left:1800px;top:10px}
+.sticky-target{margin-top:40px}</style></head><body>
+<div class="hdr" id="hdr">Sticky header</div><h1>Targets</h1><div id="out">none</div>
+<button id="twin1" onclick="out('twin1')">Twin</button> <button id="top-btn" onclick="out('top-btn')">Top Button</button>
+<div id="box"><div class="pad"></div><button id="box-btn" onclick="out('box-btn')">Inside Box Button</button></div>
+<div id="hbox"><div class="wide"><button id="h-btn" onclick="out('h-btn')">Far Right Button</button></div></div>
+<div class="sp"></div>
+<a href="/about.html" id="far-link">Go to About page</a>
+<div><button id="save1" onclick="out('save1')">Save</button> <button id="save2" onclick="out('save2')">Save</button></div>
+<label for="far-input">Far email</label><input id="far-input" placeholder="you@example.com">
+<button id="disabled-btn" disabled>Disabled Thing</button>
+<div style="height:600px"></div><button id="twin2" onclick="out('twin2')">Twin</button><div style="height:600px"></div><button id="bottom-btn" onclick="out('bottom-btn')">Bottom Button</button><div style="height:900px"></div>
+<script>function out(x){document.getElementById('out').textContent=x}</script></body></html>

@@ -1,0 +1,115 @@
+✔ real: permissions and displays (3471.800583ms)
+CALIBRATION {"sx":1,"sy":0.9991209166704633,"ox":80,"oy":147.87539979042327,"residual":0.20147307043114893,"dpr":2,"screenX":80,"screenY":60,"warnings":[]}
+✔ real: calibration against the actual window (Retina-aware) (701.510083ms)
+✔ real: click increments counter, verified (1366.121667ms)
+✔ real: SPA navigation click (1237.460125ms)
+✔ real: navigate via native address bar to the form page (1875.156042ms)
+TYPING_MS 7977
+MSG "multi\nline ünïcode ✓"
+✔ real: type into text field (model timing) and verify value; password by length (18392.540792ms)
+✔ real: replace + select-all shortcut path (3309.225375ms)
+SCROLL {"requested":800,"achieved":800,"remaining":0,"scrollBefore":0,"scrollAfter":800} []
+✔ real: scrolling measures achieved displacement (gain calibration) (3990.987333ms)
+CANCEL_LATENCY_MS_after_injection 303
+✔ real: manual mouse movement (cursor divergence) cancels an in-flight action immediately (4297.019958ms)
+✔ real: untagged physical mouse event is caught by the event tap (1343.553375ms)
+KEY_CANCEL cancelled CANCELLED { reason: 'user_input', typedCharacters: 8 }
+✔ real: untagged physical keypress cancels typing (4542.2335ms)
+✔ real: after cancellation nothing is left pressed; explicit resume restores control (2292.769792ms)
+✔ real: IDLE human input (mouse move/warp/keypress) is ignored: no cancel, no latch, no releaseAll side effects (3802.349791ms)
+SHIFT_PRECONDITION {"keys":{"optKey":false,"cmdKey":false,"ctrlKey":false,"shiftKey":true},"flags":{"command":false,"shift":true,"control":false,"option":false}}
+SHIFT_AFTER_CANCEL {"keys":{"optKey":false,"cmdKey":false,"ctrlKey":false,"shiftKey":false},"helperPressedKeys":0,"helperPressedButtons":0}
+✖ real: cancelling mid-action does NOT release a modifier the human is holding (Shift stays down), and releases only automation-pressed inputs (4216.371541ms)
+✖ real: a button the AUTOMATION pressed is released on cancel (mouse down then cancelAll) (306.935667ms)
+HSCROLL_RIGHT undefined COORDINATES_UNRELIABLE
+✖ real: horizontal scroll (dx sign) in an overflow-x container (2755.801125ms)
+HOTKEY_EVENTS []
+✖ real: emergency hotkey Ctrl+Opt+Cmd+. emits emergency_stop (injected chord) (1567.424125ms)
+ZOOM_DPR 2 -> 2.5
+ZOOM_CLICK failed ["Recalibrating: devicePixelRatio changed (zoom or display change)"] CALIBRATION_FAILED The page did not receive the calibration mouse events (window not frontmost, covered, or input not delivered)
+✖ real: browser zoom 125% (Cmd+= twice): recalibrates and still clicks accurately; then resets (4766.213833ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 13
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65240.001416
+
+✖ failing tests:
+
+test at test/e2e_real.test.ts:1:7741
+✖ real: cancelling mid-action does NOT release a modifier the human is holding (Shift stays down), and releases only automation-pressed inputs (4216.371541ms)
+  AssertionError [ERR_ASSERTION]: human-held Shift must survive the cancel
+      at TestContext.<anonymous> (<repo>/mcp-server/test/e2e_real.test.ts:77:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/e2e_real.test.ts:1:9146
+✖ real: a button the AUTOMATION pressed is released on cancel (mouse down then cancelAll) (306.935667ms)
+  AssertionError [ERR_ASSERTION]: button down
+      at TestContext.<anonymous> (<repo>/mcp-server/test/e2e_real.test.ts:82:114)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/e2e_real.test.ts:1:9588
+✖ real: horizontal scroll (dx sign) in an overflow-x container (2755.801125ms)
+  AssertionError [ERR_ASSERTION]: {"status":"failed","actionId":"act_f9ae4fc0-c33","durationMs":747,"state":"FAILED","warnings":[],"error":{"code":"COORDINATES_UNRELIABLE","message":"The page did not receive the cursor movement (it may be outside the window); action not performed"}}
+      at TestContext.<anonymous> (<repo>/mcp-server/test/e2e_real.test.ts:87:279)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/e2e_real.test.ts:1:10288
+✖ real: emergency hotkey Ctrl+Opt+Cmd+. emits emergency_stop (injected chord) (1567.424125ms)
+  AssertionError [ERR_ASSERTION]: hotkey event not received from an injected chord (may be an injection limitation; verify manually)
+      at TestContext.<anonymous> (<repo>/mcp-server/test/e2e_real.test.ts:92:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/e2e_real.test.ts:1:10804
+✖ real: browser zoom 125% (Cmd+= twice): recalibrates and still clicks accurately; then resets (4766.213833ms)
+  AssertionError [ERR_ASSERTION]: {"status":"failed","actionId":"act_28ea2df4-3d4","durationMs":268,"state":"FAILED","warnings":["Recalibrating: devicePixelRatio changed (zoom or display change)"],"error":{"code":"CALIBRATION_FAILED","message":"The page did not receive the calibration mouse events (window not frontmost, covered, or input not delivered)"}}
+  
+  'failed' !== 'ok'
+  
+      at TestContext.<anonymous> (<repo>/mcp-server/test/e2e_real.test.ts:99:173)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'ok',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
